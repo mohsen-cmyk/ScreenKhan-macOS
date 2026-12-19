@@ -1,0 +1,15 @@
+name: Build
+on: [push]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: macOS
+          path: ScreenKhan-macOS-2.5.zip
